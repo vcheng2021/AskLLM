@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AskLLM</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">ASKLLM / PROMPT DESK</p>
+      <h1>Ask an LLM<br><em>something useful.</em></h1>
+      <p class="lede">Choose a model, shape your question, and keep every answer as a readable Markdown record.</p>
+      <div class="signal"><span></span> API connection ready</div>
+    </section>
+
+    <section class="workspace" aria-label="OpenRouter request form">
+      <form method="post">
+        <label for="model">Model name</label>
+        <input id="model" name="model" type="text" value="{{ model }}" required>
+        <p class="hint">Use any model identifier supported by OpenRouter.</p>
+
+        <label for="query">Your request</label>
+        <textarea id="query" name="query" rows="7" required>{{ query }}</textarea>
+        <button type="submit">
+          <span>Send request</span>
+          <span class="arrow" aria-hidden="true">&#8599;</span>
+        </button>
+      </form>
+
+      {% if error %}
+      <div class="notice error" role="alert">
+        <strong>Request issue</strong>
+        <span>{{ error }}</span>
+      </div>
+      {% endif %}
+
+      {% if answer %}
+      <article class="answer">
+        <div class="answer-heading">
+          <p class="eyebrow">LATEST RESPONSE</p>
+          {% if output_file %}<span class="saved">Saved as {{ output_file.name }}</span>{% endif %}
+        </div>
+        <div class="answer-copy">{{ answer }}</div>
+      </article>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
